@@ -1,9 +1,10 @@
+import os
 import json, os, threading
 from datetime import datetime, timezone
 import paho.mqtt.client as mqtt
 
 BROKER = os.getenv("MQTT_BROKER", "192.168.232.253")
-PORT = int(os.getenv("MQTT_PORT", "1883"))
+PORT = int(os.getenv("MQTT_PORT", "int(os.getenv("MQTT_PORT", 1883))"))
 TOPICS = ["arduino/thermo", "arduino/distance", "arduino/knob", "arduino/movement", "arduino/buttons"]
 
 _lock = threading.Lock()
